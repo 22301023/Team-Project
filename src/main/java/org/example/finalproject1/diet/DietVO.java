@@ -2,7 +2,6 @@ package org.example.finalproject1.diet;
 
 import java.sql.Date;
 
-// 식단 정보를 담는 Value Object
 public class DietVO {
     private int dietId;
     private int userId;
@@ -15,7 +14,6 @@ public class DietVO {
     private double fat;      // 지방 (g)
     private Date dietDate;
 
-    // 기본 생성자
     public DietVO() {}
 
 

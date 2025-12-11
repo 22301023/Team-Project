@@ -19,26 +19,17 @@ import java.util.Base64;
 @Service
 public class AiService {
 
-    // Google Gemini API 설정
     private static final String API_KEY = "AIzaSyCnVgCn5pP5kWkM-6HBNLZEERVEZDVRdVA"; // 여기에 API 키 입력
     private static final String API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + API_KEY;
 
-    /**
-     * 업로드된 이미지 파일을 AI에게 보내 분석 결과를 받아옴
-     */
     public DietVO analyzeFoodImage(MultipartFile imageFile) throws Exception {
 
-        // 1. 이미지를 Base64 문자열로 인코딩 (API 전송용)
         String base64Image = Base64.getEncoder().encodeToString(imageFile.getBytes());
 
-        // 2. AI에게 보낼 프롬프트와 이미지 데이터 구성 (JSON)
-        // AI에게 JSON 형식으로 응답하라고 강력하게 지시해야 파싱이 쉽습니다.
         String jsonPayload = createJsonPayload(base64Image);
 
-        // 3. HTTP POST 요청 전송
         String jsonResponse = sendPostRequest(API_URL, jsonPayload);
 
-        // 4. 응답 JSON 파싱하여 DietVO 객체로 변환
         return parseResponseToDietVO(jsonResponse);
     }
 
@@ -54,7 +45,6 @@ public class AiService {
                 "Response MUST be a raw JSON object with keys: activity_name(String), duration_min(int), burned_calories(int). " +
                 "Do NOT use markdown code blocks.";
 
-        // JSON 문자열 생성 (이스케이프 처리에 주의)
         return "{"
                 + "\"contents\": [{"
                 + "\"parts\": ["
@@ -64,9 +54,8 @@ public class AiService {
                 + "}";
     }
 
-    // JSON Payload 생성 메서드 (하드코딩 방식 - 실제로는 DTO나 라이브러리 사용 권장)
+
     private String createJsonPayload(String base64Image) {
-        // 이스케이프 처리를 위해 간단히 구성. 실제 프로젝트에선 Jackson ObjectNode 사용 권장.
         String prompt = "Analyze this food image. Provide the output strictly in JSON format with keys: food_name(string), calories(int), carbs(float), protein(float), fat(float). No markdown formatting.";
 
         return "{"
@@ -101,7 +90,6 @@ public class AiService {
         }
     }
 
-    // 응답 파싱 메서드
     private DietVO parseResponseToDietVO(String jsonResponse) throws Exception {
         ObjectMapper mapper = new ObjectMapper();
         JsonNode rootNode = mapper.readTree(jsonResponse);

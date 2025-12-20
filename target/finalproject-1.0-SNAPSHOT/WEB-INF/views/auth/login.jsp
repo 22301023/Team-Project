@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html lang="ko">
@@ -28,6 +29,11 @@
                  class="w-full h-full object-cover opacity-15">
         </div>
     </div>
+    <div class="absolute top-8 right-8 z-20">
+        <a href="${pageContext.request.contextPath}/auth/signup" class="inline-block bg-white/10 backdrop-blur-md border border-white/20 text-white hover:bg-white/20 hover:border-white/30 px-8 py-2 rounded-full transition-all duration-300 text-sm">
+            회원가입
+        </a>
+    </div>
 
     <div class="absolute inset-0 bg-gradient-to-b from-slate-900/80 via-slate-900/70 to-slate-900/90"></div>
 
@@ -47,7 +53,7 @@
             </h1>
 
             <div class="bg-white/10 backdrop-blur-xl border border-white/20 p-8 rounded-3xl shadow-2xl mt-10">
-                <form action="/auth/login_ok" method="POST" class="space-y-6">
+                <form action="<c:url value="/auth/login_ok"/>" method="POST" class="space-y-6">
                     <div class="text-left space-y-2">
                         <label class="text-sm text-slate-300 ml-1">아이디</label>
                         <input type="text" name="nickname" required
@@ -69,7 +75,8 @@
                 </form>
                 <div class="mt-6 flex justify-between text-sm text-slate-400 px-2">
                     <!-- <a href="#" class="hover:text-emerald-400 transition-colors">아이디 찾기</a> 시간이 되면 구현하기-->
-                    <a href="#" class="hover:text-emerald-400 transition-colors">회원가입</a>
+                    아직 회원이 아니신가요?
+                    <a href="${pageContext.request.contextPath}/auth/signup" class="hover:text-emerald-400 transition-colors">회원가입</a>
                 </div>
 
             </div>

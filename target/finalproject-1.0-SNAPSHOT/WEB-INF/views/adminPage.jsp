@@ -76,9 +76,9 @@
                 </div>
             </div>
 
-            <div class="mt-12">
+            <div class="mt-12"> <!-- 관리자 디테일 페이지 -->
                 <button class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white px-12 py-4 rounded-full shadow-2xl shadow-emerald-500/25 transition-all duration-300 hover:scale-105 font-bold text-lg">
-                    시작하기
+                    관리자 페이지
                 </button>
             </div>
         </div>

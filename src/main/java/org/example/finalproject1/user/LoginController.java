@@ -7,18 +7,19 @@ import org.springframework.web.bind.annotation.*;
 import javax.servlet.http.HttpSession;
 
 @Controller
-@RequestMapping("/auth")
+@RequestMapping("/auth") // 클래스 수준: 모든 메서드 주소 앞에 /auth가 붙음
 public class LoginController {
 
     @Autowired
     UserServiceImpl userService;
 
-    @GetMapping("/login")
+    @GetMapping("/login") // 메서드 수준: 최종 주소는 /auth/login
     String login_form() {
-        return "login";
+        return "auth/login";
+        // return은 리쿼스트 맵핑과 무관하다, dispatcher-servlet.xml에서 ..view"/"까지 썼으니까 / 안쓰고 바로 폴더명을 씀
     }
 
-    @PostMapping("/login_ok")
+    @PostMapping("/login_ok") // 메서드 수준: 최종 주소는 /auth/login_ok
     String login_ok(HttpSession session,  @ModelAttribute UserVO userVO) { // form에서 전송한 데이터가 담긴 userVO 객체
 
         // 1단계
@@ -58,9 +59,9 @@ public class LoginController {
     }
 
     // 로그아웃 하는 부분
-    @RequestMapping(value="/logout")
-    public String logout(HttpSession session) {
+    @RequestMapping(value="/logout") // 메서드 수준: 최종 주소는 /auth/logout
+    public String logout_function(HttpSession session) {
         session.invalidate();
-        return "redirect:/login";
+        return "redirect:/auth/login"; // return은 리쿼스트 맵핑과 무관하다
     }
 }

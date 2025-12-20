@@ -18,7 +18,7 @@ public class HomeController {
     private WorkoutService workoutService;
 
     @RequestMapping(value = "/", method = RequestMethod.GET)
-    public String home(Model model) {
+    public String index(Model model) {
         int todayIntake = dietService.getTodayDietCalories();
         int todayBurned = workoutService.getTodayWorkoutCalories();
 
@@ -56,6 +56,10 @@ public class HomeController {
         model.addAttribute("statusMessage", statusMessage);
         model.addAttribute("statusColor", statusColor);
 
-        return "home";
+        return "index";
+    }
+    @RequestMapping(value = "/homepage", method = RequestMethod.GET)
+    String homepage() {
+        return "homepage";
     }
 }

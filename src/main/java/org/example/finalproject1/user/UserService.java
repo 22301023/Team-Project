@@ -9,6 +9,7 @@ public interface UserService {
     public int updateUser(UserVO userVO);
     public int deleteUser(int user_id);
 
+    public UserVO getUserByNickname(String nickname);
     public UserVO getUser(int user_id);
     public int getUserCnt();
     public List<UserVO> getUserList();

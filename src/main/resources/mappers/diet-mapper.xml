@@ -3,7 +3,7 @@
 <mapper namespace = "DietDAO">
     <!--
     MyBatis에서 insert, update, delete 태그는 select 태그와 달리 resultType을 작성하지 않는 것이 원칙
-    삽입되거나 수정되거나 삭제된 행의 개수를 int로 반환함
+    삽입되거나 수정되거나 삭제된 행의 개수를 int로 반환한다
     -->
     <insert id = "insertDiet">
         <!-- 현재 로그인 중인 계정의 user_id가 들어갈 예정 -->

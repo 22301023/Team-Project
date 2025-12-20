@@ -60,9 +60,9 @@
             </div>
 
             <div class="pt-4">
-                <button onclick = "location.href = 'auth/login'"
+                <button onclick = "location.href = 'WEB-INF/auth/login.jsp'"
                         class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white px-10 py-4 rounded-full shadow-[0_0_40px_-10px_rgba(16,185,129,0.3)] transition-all duration-300 hover:scale-105 font-bold text-lg">
-                    지금 무료로 시작하기
+                    시작하기
                 </button>
             </div>
         </div>

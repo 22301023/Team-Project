@@ -1,18 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE configuration
-        PUBLIC "-//mybatis.org//DTD Config
-3.0//EN"
-        "http://mybatis.org/dtd/mybatis-3- config.dtd">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "https://mybatis.org/dtd/mybatis-3-config.dtd">
+
 <configuration>
     <typeAliases>
-        <typeAlias alias="diet"
-                   type="org.example.finalproject1.diet.DietVO" />
-    </typeAliases>
-    <typeAliases>
-        <typeAlias alias="workoout"
-                   type="org.example.finalproject1.workout.WorkoutVO" />
-    </typeAliases>
-    <typeAliases>
-        <typeAlias alias="user"
-                   type="org.example.finalproject1.user.userVO" />
+        <typeAlias alias="diet" type="org.example.finalproject1.diet.DietVO" />
+        <typeAlias alias="workoout" type="org.example.finalproject1.workout.WorkoutVO" />
+        <typeAlias alias="user" type="org.example.finalproject1.user.userVO" />
     </typeAliases>
 </configuration>

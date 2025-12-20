@@ -24,7 +24,8 @@ public class DietDAO {
     }
 
     public int getTodayDietCalories() {
-        return sqlSession.selectOne("DietDAO.getTodayDietCalories");
+        Integer result = sqlSession.selectOne("DietDAO.getTodayDietCalories");
+        return (result == null) ? 0 : result; // null이면 0을 반환
     }
 
     public DietVO getDiet(int id) {

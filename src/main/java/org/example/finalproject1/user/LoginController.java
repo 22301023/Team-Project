@@ -7,18 +7,18 @@ import org.springframework.web.bind.annotation.*;
 import javax.servlet.http.HttpSession;
 
 @Controller
-@RequestMapping("/login")
+@RequestMapping("/auth")
 public class LoginController {
 
     @Autowired
     UserServiceImpl userService;
 
-    @GetMapping("/auth/login")
+    @GetMapping("/login")
     String login_form() {
         return "login";
     }
 
-    @PostMapping("/auth/login_ok")
+    @PostMapping("/login_ok")
     String login_ok(HttpSession session,  @ModelAttribute UserVO userVO) { // form에서 전송한 데이터가 담긴 userVO 객체
 
         // 1단계
@@ -58,9 +58,9 @@ public class LoginController {
     }
 
     // 로그아웃 하는 부분
-    @RequestMapping(value="/auth/logout")
+    @RequestMapping(value="/logout")
     public String logout(HttpSession session) {
         session.invalidate();
-        return "redirect:/auth/login";
+        return "redirect:/login";
     }
 }

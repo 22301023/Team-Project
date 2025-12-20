@@ -59,10 +59,15 @@
                 </p>
             </div>
 
-            <div class="pt-4"> <!-- 서버의 context path를 포함하여 /auth/login 경로로 이동합니다. -->
-                <form action="login" method="get">
-                    <button type="submit">시작하기</button>
-                </form>
+            <div class="mt-12">
+                <a href="./auth/login" class="group relative inline-flex items-center justify-center px-12 py-4 font-bold text-white transition-all duration-300 bg-white/10 hover:bg-white/20 rounded-full border border-white/20 backdrop-blur-md overflow-hidden shadow-[0_0_20px_rgba(16,185,129,0.1)] hover:shadow-[0_0_30px_rgba(16,185,129,0.3)]">
+                    <div class="absolute inset-0 bg-gradient-to-r from-emerald-500/20 via-cyan-500/20 to-emerald-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+                    <span class="relative flex items-center gap-2">
+                        login
+                        <i data-lucide="arrow-right" class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1"></i>
+                    </span>
+                </a>
             </div>
         </div>
     </div>

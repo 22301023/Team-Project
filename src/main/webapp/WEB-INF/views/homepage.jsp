@@ -78,7 +78,7 @@
 
             <div class="mt-12">
                 <button class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white px-12 py-4 rounded-full shadow-2xl shadow-emerald-500/25 transition-all duration-300 hover:scale-105 font-bold text-lg">
-                    시작하기
+                    무슨 버튼인지 까먹음
                 </button>
             </div>
         </div>

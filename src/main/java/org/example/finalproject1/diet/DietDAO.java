@@ -24,7 +24,7 @@ public class DietDAO {
     }
 
     public int getTodayDietCalories() {
-        return sqlSession.selectOne("DietDAO.getTodayDietCalories");
+        return sqlSession.selectOne("Diet.getTodayDietCalories");
     }
 
     public DietVO getDiet(int id) {

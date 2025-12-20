@@ -24,13 +24,13 @@ public class UserServiceImpl implements UserService {
         return userDAO.updateUser(userVO);
     }
     @Override
-    public int deleteUser(long user_id) {
+    public int deleteUser(int user_id) {
         return userDAO.deleteUser(user_id);
     }
 
 
     @Override
-    public UserVO getUser(long user_id) {
+    public UserVO getUser(int user_id) {
         return userDAO.getUser(user_id);
     }
     @Override

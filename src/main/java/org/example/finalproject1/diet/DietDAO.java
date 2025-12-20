@@ -14,28 +14,29 @@ public class DietDAO {
 
     public int insertDiet(DietVO dietVO) {
         System.out.println("DietDAO 실행: insertDiet 쿼리 호출");
-        int result = sqlSession.insert( "diet.insertDiet", dietVO);
+        int result;
+        result = sqlSession.insert( "DietDAO.insertDiet", dietVO);
         return result;
     }
 
     public List<DietVO> getDietList() {
-        return sqlSession.selectList("diet.getDietList");
+        return sqlSession.selectList("DietDAO.getDietList");
     }
 
     public int getTodayDietCalories() {
-        return sqlSession.selectOne("diet.getTodayDietCalories");
+        return sqlSession.selectOne("DietDAO.getTodayDietCalories");
     }
 
     public DietVO getDiet(int id) {
-        return sqlSession.selectOne("diet.getDiet", id);
+        return sqlSession.selectOne("DietDAO.getDiet", id);
     }
 
     public int updateDiet(DietVO dietVO) {
-        return sqlSession.update("diet.updateDiet", dietVO);
+        return sqlSession.update("DietDAO.updateDiet", dietVO);
     }
 
     public int deleteDiet(int id) {
-        return sqlSession.delete("diet.deleteDiet", id);
+        return sqlSession.delete("DietDAO.deleteDiet", id);
     }
 
 }

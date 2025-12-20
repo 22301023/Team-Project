@@ -101,7 +101,7 @@ public class AiService {
 
         JsonNode dietNode = mapper.readTree(textResult);
         DietVO diet = new DietVO();
-        diet.setFoodName(dietNode.path("food_name").asText("Unknown"));
+        diet.setFood_Name(dietNode.path("food_name").asText("Unknown"));
         diet.setCalories(dietNode.path("calories").asInt(0));
         diet.setCarbs(dietNode.path("carbs").asDouble(0.0));
         diet.setProtein(dietNode.path("protein").asDouble(0.0));
@@ -119,9 +119,9 @@ public class AiService {
 
         JsonNode workoutNode = mapper.readTree(textResult);
         WorkoutVO workout = new WorkoutVO();
-        workout.setActivityName(workoutNode.path("activity_name").asText("Unknown"));
-        workout.setDurationMin(workoutNode.path("duration_min").asInt(0));
-        workout.setBurnedCalories(workoutNode.path("burned_calories").asInt(0));
+        workout.setActivity_Name(workoutNode.path("activity_name").asText("Unknown"));
+        workout.setDuration_Min(workoutNode.path("duration_min").asInt(0));
+        workout.setBurned_Calories(workoutNode.path("burned_calories").asInt(0));
 
         return workout;
     }

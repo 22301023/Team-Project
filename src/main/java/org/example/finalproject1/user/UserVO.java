@@ -3,22 +3,25 @@ package org.example.finalproject1.user;
 import java.sql.Timestamp;
 
 public class UserVO {
-    // DB의 bigint는 Java의 long에 대응한다고 하네요!
-    private long user_id;
+    private int user_id;
     private String email;
     private String password;
     private String nickname;
 
-    // DB의 decimal(5,2)는 Java의 double 또는 float로 처리
+    // DB의 decimal(5,2)는 Java의 double
     private double current_weight;
     private double goal_weight;
 
     // DB의 datetime은 Java의 Timestamp로 처리했습니다~
     private Timestamp created_at;
 
+
+    public UserVO(){};
+    public UserVO(int user_id, String email, String password) {}
+
     // Getter & Setter
-    public long getUser_id() { return user_id; }
-    public void setUser_id(long user_id) { this.user_id = user_id; }
+    public int getUser_id() { return user_id; }
+    public void setUser_id(int user_id) { this.user_id = user_id; }
 
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }

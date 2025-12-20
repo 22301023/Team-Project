@@ -7,12 +7,11 @@ public interface UserService {
 
     public int saveUser(UserVO userVO);
     public int updateUser(UserVO userVO);
-    public int deleteUser(long user_id);
+    public int deleteUser(int user_id);
 
-    public UserVO getUser(long user_id);
+    public UserVO getUser(int user_id);
     public int getUserCnt();
     public List<UserVO> getUserList();
 
     // public int getTodayUserCalories();
-
 }

@@ -17,13 +17,13 @@ public class UserDAO {
         // insertUser는 sql문 작성할 때 사용한 id 값
         return sqlSession.insert("UserDAO.insertUser", vo);
     }
-    public int deleteUser(long user_id) {
+    public int deleteUser(int user_id) {
         return sqlSession.delete("UserDAO.deleteUser", user_id);
     }
     public int updateUser(UserVO vo) {
         return sqlSession.update("UserDAO.updateUser", vo);
     }
-    public UserVO getUser(long user_id) {
+    public UserVO getUser(int user_id) {
         return sqlSession.selectOne("UserDAO.getUser", user_id);
     }
     public int getUserCnt(){

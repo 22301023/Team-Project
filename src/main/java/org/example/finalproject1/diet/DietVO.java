@@ -3,59 +3,54 @@ package org.example.finalproject1.diet;
 import java.sql.Date;
 
 public class DietVO {
-    private int dietId;
-    private int userId;
-    private String mealType; // BREAKFAST, LUNCH, DINNER, SNACK
-    private String imageUrl; // S3 또는 로컬 저장 경로
-    private String foodName; // AI가 분석한 음식 이름
+    private int diet_id;
+    private int user_id;       // 외래키
+    private String meal_type; // BREAKFAST, LUNCH, DINNER, SNACK
+    private String image_Url; // S3 또는 로컬 저장 경로
+    private String food_Name; // AI가 분석한 음식 이름
     private int calories;    // 총 칼로리
     private double carbs;    // 탄수화물 (g)
     private double protein;  // 단백질 (g)
     private double fat;      // 지방 (g)
-    private Date dietDate;
 
-    public DietVO() {}
-
-
-
-    public int getDietId() {
-        return dietId;
+    public int getDiet_id() {
+        return diet_id;
     }
 
-    public void setDietId(int dietId) {
-        this.dietId = dietId;
+    public void setDiet_id(int diet_id) {
+        this.diet_id = diet_id;
     }
 
-    public int getUserId() {
-        return userId;
+    public int getUser_id() {
+        return user_id;
     }
 
-    public void setUserId(int userId) {
-        this.userId = userId;
+    public void setUser_id(int user_id) {
+        this.user_id = user_id;
     }
 
-    public String getMealType() {
-        return mealType;
+    public String getMeal_type() {
+        return meal_type;
     }
 
-    public void setMealType(String mealType) {
-        this.mealType = mealType;
+    public void setMeal_type(String meal_type) {
+        this.meal_type = meal_type;
     }
 
-    public String getImageUrl() {
-        return imageUrl;
+    public String getImage_Url() {
+        return image_Url;
     }
 
-    public void setImageUrl(String imageUrl) {
-        this.imageUrl = imageUrl;
+    public void setImage_Url(String image_Url) {
+        this.image_Url = image_Url;
     }
 
-    public String getFoodName() {
-        return foodName;
+    public String getFood_Name() {
+        return food_Name;
     }
 
-    public void setFoodName(String foodName) {
-        this.foodName = foodName;
+    public void setFood_Name(String food_Name) {
+        this.food_Name = food_Name;
     }
 
     public int getCalories() {
@@ -90,17 +85,23 @@ public class DietVO {
         this.fat = fat;
     }
 
-    public Date getDietDate() {
-        return dietDate;
+    public Date getDiet_Date() {
+        return diet_Date;
     }
 
-    public void setDietDate(Date dietDate) {
-        this.dietDate = dietDate;
+    public void setDiet_Date(Date diet_Date) {
+        this.diet_Date = diet_Date;
     }
+
+    private Date diet_Date;
+
+    public DietVO() {}
+
+
 
     @Override
     public String toString() {
-        return "DietVO [foodName=" + foodName + ", calories=" + calories +
+        return "DietVO [foodName=" + food_Name + ", calories=" + calories +
                 ", carbs=" + carbs + ", protein=" + protein + ", fat=" + fat + "]";
     }
 }

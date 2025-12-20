@@ -60,10 +60,9 @@
             </div>
 
             <div class="pt-4"> <!-- 서버의 context path를 포함하여 /auth/login 경로로 이동합니다. -->
-                <button onclick = "location.href = '${pageContext.request.contextPath}/auth/login'"
-                        class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white px-10 py-4 rounded-full shadow-[0_0_40px_-10px_rgba(16,185,129,0.3)] transition-all duration-300 hover:scale-105 font-bold text-lg">
-                    시작하기
-                </button>
+                <form action="login" method="get">
+                    <button type="submit">시작하기</button>
+                </form>
             </div>
         </div>
     </div>

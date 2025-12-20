@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/src/main/resources/mappers/user-mapper.xml" value="b87306fc-8eaa-40f0-8662-037ce484a90e" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/b87306fc-8eaa-40f0-8662-037ce484a90e/console.sql" value="b87306fc-8eaa-40f0-8662-037ce484a90e" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/b87306fc-8eaa-40f0-8662-037ce484a90e/console_1.sql" value="b87306fc-8eaa-40f0-8662-037ce484a90e" />
+  </component>
+</project>

@@ -23,8 +23,8 @@ public class DietDAO {
         return sqlSession.selectList("DietDAO.getDietList", userId);
     }
 
-    public int getTodayDietCalories() {
-        Integer result = sqlSession.selectOne("DietDAO.getTodayDietCalories");
+    public int getTodayDietCalories(int userId) {
+        Integer result = sqlSession.selectOne("DietDAO.getTodayDietCalories", userId);
         return (result == null) ? 0 : result; // null이면 0을 반환
     }
 

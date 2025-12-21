@@ -23,8 +23,8 @@ public class DietServiceImpl implements DietService {
     }
 
     @Override
-    public int getTodayDietCalories() {
-        return dietDAO.getTodayDietCalories();
+    public int getTodayDietCalories(int userId) {
+        return dietDAO.getTodayDietCalories(userId);
     }
 
     @Override

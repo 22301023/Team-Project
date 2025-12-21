@@ -22,8 +22,8 @@ public class WorkoutServiceImpl implements WorkoutService {
     }
 
     @Override
-    public int getTodayWorkoutCalories() {
-        return workoutDAO.getTodayWorkoutCalories();
+    public int getTodayWorkoutCalories(int userId) {
+        return workoutDAO.getTodayWorkoutCalories(userId);
     }
 
     @Override

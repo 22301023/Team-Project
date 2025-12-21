@@ -21,7 +21,7 @@ public class AiService {
 
     // Test Key: AIzaSyDEmxxtSlTHxwuDrHPy5OasCieu_gKoVgo
     // Push Key: AIzaSyCnVgCn5pP5kWkM-6HBNLZEERVEZDVRdVA
-    private static final String API_KEY = "AIzaSyDEmxxtSlTHxwuDrHPy5OasCieu_gKoVgo"; // 여기에 API 키 입력
+    private static final String API_KEY = "AIzaSyBsPeAaMsux3fHJsftxnOrWTKIDw98Lm0M"; // 여기에 API 키 입력
     private static final String API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + API_KEY;
 
     public DietVO analyzeFoodImage(MultipartFile imageFile) throws Exception {

@@ -11,7 +11,6 @@
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
         body { font-family: 'Inter', sans-serif; }
 
-        /* Shadcn UI 스타일 모방을 위한 추가 설정 */
         .backdrop-blur-md { backdrop-filter: blur(12px); }
     </style>
 </head>
@@ -76,10 +75,12 @@
                 </div>
             </div>
 
-            <div class="mt-12"> <!-- 관리자 디테일 페이지 -->
-                <button class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white px-12 py-4 rounded-full shadow-2xl shadow-emerald-500/25 transition-all duration-300 hover:scale-105 font-bold text-lg">
-                    관리자 페이지
-                </button>
+            <div class="mt-12">
+                <a href="${pageContext.request.contextPath}/admin/user/list">
+                    <button class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white px-12 py-4 rounded-full shadow-2xl shadow-emerald-500/25 transition-all duration-300 hover:scale-105 font-bold text-lg">
+                        회원 관리 (목록 보기)
+                    </button>
+                </a>
             </div>
         </div>
 

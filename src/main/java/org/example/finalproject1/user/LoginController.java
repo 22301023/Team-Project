@@ -51,7 +51,7 @@ public class LoginController {
             return "redirect:/auth/login?msg=loginfaal_noNickname"; // 일치하는 계정이 없다
         }
         else if (realVO.getPassword().equals(userVO.getPassword())) { // 일반회원계정
-            session.setAttribute("user", realVO);
+            session.setAttribute("user", realVO);-m
             return "homepage"; // 4단계: 로그인 성공 시 처리
         }
         else {

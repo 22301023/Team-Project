@@ -21,8 +21,8 @@ public class WorkoutDAO {
         return sqlSession.insert("workout.insertWorkout", workoutVO);
     }
 
-    public int getTodayWorkoutCalories() {
-        return sqlSession.selectOne("workout.getTodayWorkoutCalories");
+    public int getTodayWorkoutCalories(int userId) {
+        return sqlSession.selectOne("workout.getTodayWorkoutCalories", userId);
     }
 
     public WorkoutVO getWorkout(int id) {

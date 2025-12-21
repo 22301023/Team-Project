@@ -11,7 +11,6 @@
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
         body { font-family: 'Inter', sans-serif; }
 
-        /* Shadcn UI 스타일 모방을 위한 추가 설정 */
         .backdrop-blur-md { backdrop-filter: blur(12px); }
     </style>
 </head>
@@ -26,6 +25,14 @@
                 class="w-full h-full object-cover opacity-20"
         >
         <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent"></div>
+    </div>
+
+    <div class="absolute top-6 right-6 z-20">
+        <a href="${pageContext.request.contextPath}/auth/logout"
+           class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-400 hover:text-red-300 font-bold text-sm transition-all shadow-lg hover:shadow-red-500/10 group">
+            <i data-lucide="log-out" class="w-4 h-4 group-hover:-translate-x-0.5 transition-transform"></i>
+            로그아웃
+        </a>
     </div>
 
     <div class="relative z-10 flex flex-col items-center justify-center min-h-screen px-8">
@@ -76,10 +83,12 @@
                 </div>
             </div>
 
-            <div class="mt-12"> <!-- 관리자 디테일 페이지 -->
-                <button class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white px-12 py-4 rounded-full shadow-2xl shadow-emerald-500/25 transition-all duration-300 hover:scale-105 font-bold text-lg">
-                    관리자 페이지
-                </button>
+            <div class="mt-12">
+                <a href="${pageContext.request.contextPath}/admin/user/list">
+                    <button class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white px-12 py-4 rounded-full shadow-2xl shadow-emerald-500/25 transition-all duration-300 hover:scale-105 font-bold text-lg">
+                        회원 관리 (목록 보기)
+                    </button>
+                </a>
             </div>
         </div>
 

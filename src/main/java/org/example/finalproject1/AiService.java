@@ -3,6 +3,7 @@ package org.example.finalproject1;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.example.finalproject1.diet.DietVO;
+import org.example.finalproject1.user.UserVO;
 import org.example.finalproject1.workout.WorkoutVO;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -21,7 +22,7 @@ public class AiService {
 
     // Test Key: AIzaSyDEmxxtSlTHxwuDrHPy5OasCieu_gKoVgo
     // Push Key: AIzaSyCnVgCn5pP5kWkM-6HBNLZEERVEZDVRdVA
-    private static final String API_KEY = "AIzaSyDEmxxtSlTHxwuDrHPy5OasCieu_gKoVgo"; // 여기에 API 키 입력
+    private static final String API_KEY = "AIzaSyC8VBIXE4AdWqXeUTrVvfblIDRAOTJzwa4"; // 여기에 API 키 입력
     private static final String API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + API_KEY;
 
     public DietVO analyzeFoodImage(MultipartFile imageFile) throws Exception {
@@ -35,17 +36,31 @@ public class AiService {
         return parseResponseToDietVO(jsonResponse);
     }
 
-    public WorkoutVO analyzeWorkoutText(String text) throws Exception {
-        String jsonPayload = createTextJsonPayload(text);
+    public WorkoutVO analyzeWorkoutText(String text, UserVO user) throws Exception {
+        String jsonPayload = createTextJsonPayload(text, user);
         String jsonResponse = sendPostRequest(API_URL, jsonPayload);
         return parseResponseToWorkoutVO(jsonResponse);
     }
 
-    private String createTextJsonPayload(String text) {
-        String prompt = "Analyze this workout description: '" + text + "'. " +
-                "Extract the activity name, duration in minutes, and estimate burned calories. " +
-                "Response MUST be a raw JSON object with keys: activity_name(String), duration_min(int), burned_calories(int). " +
-                "Do NOT use markdown code blocks.";
+    private String createTextJsonPayload(String text, UserVO user) {
+        StringBuilder promptBuilder = new StringBuilder();
+
+        promptBuilder.append("Analyze this workout description: '").append(text).append("'. ");
+
+        if (user != null) {
+            promptBuilder.append("Calculate the burned calories based on this specific user profile: ");
+            promptBuilder.append("Gender: ").append(user.getGender()).append(", "); // M or F
+            promptBuilder.append("Age: ").append(user.getAge()).append(" years old, ");
+            promptBuilder.append("Height: ").append(user.getHeight()).append("cm, ");
+            promptBuilder.append("Weight: ").append(user.getCurrent_weight()).append("kg. ");
+            promptBuilder.append("Use the METs formula suitable for this body profile. ");
+        }
+
+        promptBuilder.append("Extract the activity name, duration in minutes, and estimate burned calories. ");
+        promptBuilder.append("Response MUST be a raw JSON object with keys: activity_name(String), duration_min(int), burned_calories(int). ");
+        promptBuilder.append("Do NOT use markdown code blocks.");
+
+        String prompt = promptBuilder.toString().replace("\"", "\\\"");
 
         return "{"
                 + "\"contents\": [{"

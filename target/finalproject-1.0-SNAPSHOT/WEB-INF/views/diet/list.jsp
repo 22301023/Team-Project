@@ -35,7 +35,7 @@
             </div>
 
             <div class="flex items-center gap-3">
-                <a href="${pageContext.request.contextPath}/"
+                <a href="${pageContext.request.contextPath}/homepage"
                    class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-sm font-medium transition-all backdrop-blur-md">
                     🏠 홈으로
                 </a>
@@ -53,35 +53,13 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <c:forEach var="diet" items="${dietList}">
-                <div class="group relative bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl overflow-hidden hover:bg-white/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/10">
+                <div class="group relative bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl overflow-hidden hover:bg-white/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/10 p-6 flex flex-col justify-between">
 
-                    <div class="relative h-48 w-full overflow-hidden">
-                        <c:choose>
-                            <c:when test="${not empty diet.imageUrl}">
-                                <img src="${pageContext.request.contextPath}/resources/uploads/${diet.imageUrl}" alt="Food" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                            </c:when>
-                            <c:otherwise>
-                                <div class="w-full h-full bg-slate-800 flex items-center justify-center text-slate-600">
-                                    <i data-lucide="image" class="w-12 h-12"></i>
-                                </div>
-                            </c:otherwise>
-                        </c:choose>
-
-                        <div class="absolute top-4 left-4">
-                            <span class="px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-white text-xs font-bold">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold">
                                     ${diet.mealType}
                             </span>
-                        </div>
-                    </div>
-
-                    <div class="p-5">
-                        <div class="flex justify-between items-start mb-4">
-                            <div>
-                                <h3 class="text-xl font-bold text-white mb-1">${diet.foodName}</h3>
-                                <p class="text-xs text-slate-500">
-                                    <fmt:formatDate value="${diet.dietDate}" pattern="yyyy. MM. dd HH:mm"/>
-                                </p>
-                            </div>
 
                             <div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                                 <a href="${pageContext.request.contextPath}/diet/edit/${diet.dietId}"
@@ -96,6 +74,16 @@
                             </div>
                         </div>
 
+                        <div class="mb-5">
+                            <h3 class="text-xl font-bold text-white mb-1 leading-tight">${diet.foodName}</h3>
+                            <p class="text-xs text-slate-500 flex items-center gap-1">
+                                <i data-lucide="clock" class="w-3 h-3"></i>
+                                <fmt:formatDate value="${diet.dietDate}" pattern="yyyy. MM. dd HH:mm"/>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div>
                         <div class="grid grid-cols-2 gap-3 mb-3">
                             <div class="col-span-2 bg-emerald-500/10 rounded-xl py-3 px-4 border border-emerald-500/20 flex items-center justify-between">
                                 <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Calories</span>
@@ -118,6 +106,7 @@
                             </div>
                         </div>
                     </div>
+
                 </div>
             </c:forEach>
         </div>

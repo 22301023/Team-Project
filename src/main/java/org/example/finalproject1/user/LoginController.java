@@ -43,7 +43,7 @@ public class LoginController {
         // 아이디 및 비밀번호 비교 (인증)
         if (userVO.getNickname().equals("admin") && userVO.getPassword().equals("admin1234")) { // 관리자 계정
             session.setAttribute("user", userVO);
-            return "adminPage"; // 4단계: 로그인 성공 시 처리
+            return "admin/adminPage"; // 4단계: 로그인 성공 시 처리
         }
         UserVO realVO = userService.getUserByNickname(userVO.getNickname());
         if (realVO == null) {

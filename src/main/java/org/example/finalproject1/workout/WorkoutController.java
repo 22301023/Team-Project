@@ -26,18 +26,28 @@ public class WorkoutController {
         return "workout/workout_form";
     }
 
-    // 2. 텍스트 분석 (AJAX)
     @RequestMapping(value = "/analyze", method = RequestMethod.POST)
     @ResponseBody
-    public WorkoutVO analyzeWorkout(@RequestParam("text") String text) {
+    public WorkoutVO analyzeWorkout(@RequestParam("text") String text, HttpSession session) { // HttpSession 추가!
         try {
-            System.out.println("운동 분석 요청: " + text);
-            WorkoutVO result = aiService.analyzeWorkoutText(text);
+            System.out.println("AI 운동 분석 요청: " + text);
+
+            // 세션에서 유저 정보 가져오기
+            UserVO user = (UserVO) session.getAttribute("user");
+
+            if (user != null) {
+                System.out.println("사용자 정보 포함 분석: " + user.getNickname() + " (" + user.getCurrent_weight() + "kg)");
+            }
+
+            // AI 서비스에 텍스트와 유저 정보 함께 전달
+            WorkoutVO result = aiService.analyzeWorkoutText(text, user);
+
             result.setDescription(text); // 원본 텍스트도 VO에 담아서 반환
             return result;
+
         } catch (Exception e) {
             e.printStackTrace();
-            return new WorkoutVO();
+            return new WorkoutVO(); // 에러 시 빈 객체 반환
         }
     }
 
@@ -49,16 +59,6 @@ public class WorkoutController {
         Object loginUser = session.getAttribute("user");
 
         UserVO user = (UserVO) loginUser;
-
-        System.out.println("=====================================");
-        System.out.println("현재 로그인된 사용자: " + user);
-        System.out.println("User ID 값: " + user.getUser_id());
-        System.out.println("=====================================");
-
-        if (user.getUser_id() == 0) {
-            System.out.println("❌ 오류: 사용자 ID가 0입니다. UserVO 매핑을 확인하세요.");
-            return "redirect:/login/login"; // 다시 로그인 유도
-        }
 
 
         workoutVO.setUserId(user.getUser_id()); // 로그인한 사용자의 ID를 VO에 심어줌

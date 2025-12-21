@@ -2,34 +2,62 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace = "UserDAO">
 
+    <resultMap id="userResultMap" type="org.example.finalproject1.user.UserVO">
+        <id property="user_id" column="user_id"/>       <result property="email" column="email"/>
+        <result property="password" column="password"/>
+        <result property="nickname" column="nickname"/>
+
+        <result property="current_weight" column="current_weight"/>
+        <result property="gender" column="gender"/>
+        <result property="age" column="age"/>
+        <result property="height" column="height"/>
+
+        <result property="created_at" column="created_at"/>
+    </resultMap>
+
     <insert id = "insertUser">
-        insert into W25_22301023.users (email, password, nickname, current_weight, goal_weight)
-        values( #{email}, #{password}, #{nickname}, #{current_weight}, #{goal_weight})
+        INSERT INTO W25_22301023.users (
+            email, password, nickname,
+            current_weight,
+            gender, age, height
+        ) VALUES (
+                     #{email}, #{password}, #{nickname},
+                     #{current_weight},
+                     #{gender}, #{age}, #{height}
+                 )
     </insert>
+
+    <select id="getUserByNickname" parameterType="String" resultMap="userResultMap">
+        SELECT * FROM W25_22301023.users WHERE nickname = #{nickname}
+    </select>
+
+    <select id="getUser" resultMap="userResultMap">
+        SELECT * FROM W25_22301023.users WHERE user_id = #{user_id}
+    </select>
+
+    <select id="getUserList" resultMap="userResultMap">
+        SELECT * FROM W25_22301023.users
+    </select>
+
     <update id="updateUser">
-        update W25_22301023.users
-        set email = #{email}, password = #{password}, nickname = #{nickname}, current_weight = #{current_weight}, goal_weight = #{goal_weight}
-        where user_id = #{user_id}
+        UPDATE W25_22301023.users
+        SET
+            email = #{email},
+            password = #{password},
+            nickname = #{nickname},
+            current_weight = #{current_weight},
+            gender = #{gender},
+            age = #{age},
+            height = #{height}
+        WHERE user_id = #{user_id}
     </update>
+
     <delete id = "deleteUser">
-        delete from W25_22301023.users
-        where user_id = #{user_id}
+        DELETE FROM W25_22301023.users WHERE user_id = #{user_id}
     </delete>
 
-    <select id = "getUser" resultType = "user">
-        select * from W25_22301023.users where user_id = #{user_id}
+    <select id="getUserCnt" resultType="int">
+        SELECT count(*) FROM W25_22301023.users
     </select>
 
-    <select id = "getUserByNickname" parameterType="String" resultType = "user">
-        select * from W25_22301023.users where nickname = #{nickname}
-    </select>
-
-    <!-- count(*)는 SQL의 집계 함수로, 조건에 맞는 전체 행(Row)의 개수를 구하기 위해 사용 -->
-    <select id = "getUserCnt" resultType = "Integer">
-        select count(*) from W25_22301023.users
-    </select>
-
-    <select id="getUserList" resultType="user">
-        select * from  W25_22301023.users order by user_id desc
-    </select>
 </mapper>

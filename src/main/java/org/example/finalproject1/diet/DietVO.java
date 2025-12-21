@@ -1,6 +1,7 @@
 package org.example.finalproject1.diet;
 
 import java.sql.Date;
+import java.sql.Timestamp;
 
 public class DietVO {
     private int diet_id;
@@ -12,6 +13,12 @@ public class DietVO {
     private double carbs;    // 탄수화물 (g)
     private double protein;  // 단백질 (g)
     private double fat;      // 지방 (g)
+    private Date diet_date;
+
+    public DietVO(){};
+
+
+
 
     public int getDiet_id() {
         return diet_id;
@@ -86,16 +93,13 @@ public class DietVO {
     }
 
     public Date getDiet_Date() {
-        return diet_Date;
+        return diet_date;
     }
 
     public void setDiet_Date(Date diet_Date) {
-        this.diet_Date = diet_Date;
+        this.diet_date = diet_Date;
     }
 
-    private Date diet_Date;
-
-    public DietVO() {}
 
 
 

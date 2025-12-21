@@ -24,6 +24,12 @@
         <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent"></div>
     </div>
 
+    <div class="absolute top-8 right-8 z-20">
+        <a href="${pageContext.request.contextPath}/auth/logout" class="inline-block bg-white/10 backdrop-blur-md border border-white/20 text-white hover:bg-white/20 hover:border-white/30 px-8 py-2 rounded-full transition-all duration-300 text-sm">
+            로그아웃
+        </a>
+    </div>
+
     <div class="relative z-10 flex flex-col items-center justify-center min-h-screen px-8">
         <div class="max-w-5xl mx-auto text-center space-y-8">
 

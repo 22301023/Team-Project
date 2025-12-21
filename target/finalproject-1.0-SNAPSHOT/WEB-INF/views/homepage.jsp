@@ -91,24 +91,24 @@
                 </a>
             </div>
         </div>
-        <!--
-        <div class="md:absolute md:bottom-12 left-0 right-0 mt-20 md:mt-0">
-            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 px-8">
-                <div class="text-center space-y-2">
-                    <div class="text-2xl font-bold text-emerald-400">AI 분석</div>
-                    <div class="text-sm text-slate-400">정확한 칼로리 계산</div>
-                </div>
-                <div class="text-center space-y-2">
-                    <div class="text-2xl font-bold text-teal-400">자동 기록</div>
-                    <div class="text-sm text-slate-400">손쉬운 건강 관리</div>
-                </div>
-                <div class="text-center space-y-2">
-                    <div class="text-2xl font-bold text-cyan-400">맞춤 통계</div>
-                    <div class="text-sm text-slate-400">나만의 건강 리포트</div>
-                </div>
-            </div>
-        </div>
-        -->
+
+<%--        <div class="md:absolute md:bottom-12 left-0 right-0 mt-20 md:mt-0">--%>
+<%--            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 px-8">--%>
+<%--                <div class="text-center space-y-2">--%>
+<%--                    <div class="text-2xl font-bold text-emerald-400">AI 분석</div>--%>
+<%--                    <div class="text-sm text-slate-400">정확한 칼로리 계산</div>--%>
+<%--                </div>--%>
+<%--                <div class="text-center space-y-2">--%>
+<%--                    <div class="text-2xl font-bold text-teal-400">자동 기록</div>--%>
+<%--                    <div class="text-sm text-slate-400">손쉬운 건강 관리</div>--%>
+<%--                </div>--%>
+<%--                <div class="text-center space-y-2">--%>
+<%--                    <div class="text-2xl font-bold text-cyan-400">맞춤 통계</div>--%>
+<%--                    <div class="text-sm text-slate-400">나만의 건강 리포트</div>--%>
+<%--                </div>--%>
+<%--            </div>--%>
+<%--        </div>--%>
+
     </div>
 
     <div class="absolute top-20 left-20 w-72 h-72 bg-emerald-500/10 rounded-full blur-[100px]"></div>

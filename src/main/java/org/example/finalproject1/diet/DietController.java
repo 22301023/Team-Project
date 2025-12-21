@@ -75,8 +75,17 @@ public class DietController {
     }
 
     @RequestMapping(value = "/edit/save", method = RequestMethod.POST)
-    public String editDiet(DietVO dietVO) {
+    public String editDiet(DietVO dietVO, HttpSession session) { // 1. HttpSession 추가
+
+        UserVO user = (UserVO) session.getAttribute("user");
+
+        if (user == null) {
+            return "redirect:/auth/login";
+        }
+
+        dietVO.setUserId(user.getUser_id());
         dietService.updateDiet(dietVO);
+
         return "redirect:/diet/list";
     }
 }

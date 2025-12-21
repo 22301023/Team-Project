@@ -27,6 +27,14 @@
         <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent"></div>
     </div>
 
+    <div class="absolute top-6 right-6 z-20">
+        <a href="${pageContext.request.contextPath}/auth/logout"
+           class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-400 hover:text-red-300 font-bold text-sm transition-all shadow-lg hover:shadow-red-500/10 group">
+            <i data-lucide="log-out" class="w-4 h-4 group-hover:-translate-x-0.5 transition-transform"></i>
+            로그아웃
+        </a>
+    </div>
+
     <div class="relative z-10 flex flex-col items-center justify-center min-h-screen px-8">
         <div class="max-w-5xl mx-auto text-center space-y-8">
 

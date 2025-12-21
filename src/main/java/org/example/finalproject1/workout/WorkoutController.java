@@ -65,7 +65,6 @@ public class WorkoutController {
         workoutService.saveWorkout(workoutVO);
 
 
-
         return "redirect:/workout/list";
 
     }

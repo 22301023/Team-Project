@@ -50,8 +50,10 @@ public class DietController {
         UserVO user = (UserVO) session.getAttribute("user");
         dietVO.setUserId(user.getUser_id());
         dietService.saveDiet(dietVO);
+
         return "redirect:/diet/list";
     }
+
 
     @RequestMapping(value = "/list", method = RequestMethod.GET)
     public String dietList(Model model, HttpSession session) {

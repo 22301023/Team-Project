@@ -15,6 +15,8 @@ public class UserVO {
     private double height;
 
     private Timestamp created_at;
+    private double goal_consumeKcal;
+    private double goal_intakeKcal;
 
 
     public UserVO(){};
@@ -43,7 +45,11 @@ public class UserVO {
     public void setNickname(String nickname) { this.nickname = nickname; }
 
     public double getCurrent_weight() { return current_weight; }
-    public void setCurrent_weight(double current_weight) { this.current_weight = current_weight; }
+    public void setCurrent_weight(double current_weight) {
+        this.current_weight = current_weight;
+        this.goal_consumeKcal = current_weight * 23; //(남자와 여자 사이)
+        this.goal_intakeKcal = goal_consumeKcal * 25;
+    }
 
     public Timestamp getCreated_at() { return created_at; }
     public void setCreated_at(Timestamp created_at) { this.created_at = created_at; }

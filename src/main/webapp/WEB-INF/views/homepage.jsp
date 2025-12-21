@@ -11,12 +11,72 @@
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
         body { font-family: 'Inter', sans-serif; }
         .backdrop-blur-md { backdrop-filter: blur(12px); }
+
+        .admin-gauge-section {
+            position: fixed; /* 화면 좌측 상단 고정 */
+            top: 80px;      /* 네비바 높이에 따라 조절 */
+            left: 20px;
+            width: 220px;
+            z-index: 999;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .gauge-item { margin-bottom: 25px; }
+        .gauge-label { font-weight: bold; font-size: 0.9rem; margin-bottom: 8px; display: block; }
+
+        /* 게이지 바 본체 */
+        .progress-container {
+            height: 12px;
+            background: #eee;
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+        .progress-fill {
+            height: 100%;
+            transition: width 0.8s ease-in-out;
+        }
+        .eat-bar { background: linear-gradient(90deg, #56ab2f, #a8e063); }
+        .burn-bar { background: linear-gradient(90deg, #f12711, #f5af19); }
+
+        /* 권장 수치 표시 (우측 하단) */
+        .kcal-target {
+            text-align: right;
+            font-size: 11px;
+            color: #777;
+            margin-top: 5px;
+        }
     </style>
 </head>
 <body class="bg-slate-900">
 
 <div class="relative w-full min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 overflow-hidden">
 
+    <div class="admin-gauge-section">
+        <h3 style="font-size: 1.1rem; margin-bottom: 20px; border-bottom: 2px solid #333;">나의 활동량</h3>
+
+        <div class="gauge-item">
+            <span class="gauge-label">🍴 오늘 섭취</span>
+            <div class="progress-container">
+                <div class="progress-fill eat-bar" style="width: ${eatPercent}%"></div>
+            </div>
+            <div class="kcal-target">
+                현재 ${consumedKcal} / <strong>권장 ${recommendEat}kcal</strong>
+            </div>
+        </div>
+
+        <div class="gauge-item">
+            <span class="gauge-label">🔥 오늘 소모</span>
+            <div class="progress-container">
+                <div class="progress-fill burn-bar" style="width: ${burnPercent}%"></div>
+            </div>
+            <div class="kcal-target">
+                현재 ${burnedKcal} / <strong>권장 ${recommendBurn}kcal</strong>
+            </div>
+        </div>
+    </div>
     <div class="absolute inset-0">
         <img src="https://images.unsplash.com/photo-1610636055981-32d726aa60c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
              alt="Healthy lifestyle background"
@@ -92,22 +152,22 @@
             </div>
         </div>
 
-        <div class="md:absolute md:bottom-12 left-0 right-0 mt-20 md:mt-0">
-            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 px-8">
-                <div class="text-center space-y-2">
-                    <div class="text-2xl font-bold text-emerald-400">AI 분석</div>
-                    <div class="text-sm text-slate-400">정확한 칼로리 계산</div>
-                </div>
-                <div class="text-center space-y-2">
-                    <div class="text-2xl font-bold text-teal-400">자동 기록</div>
-                    <div class="text-sm text-slate-400">손쉬운 건강 관리</div>
-                </div>
-                <div class="text-center space-y-2">
-                    <div class="text-2xl font-bold text-cyan-400">맞춤 통계</div>
-                    <div class="text-sm text-slate-400">나만의 건강 리포트</div>
-                </div>
-            </div>
-        </div>
+<%--        <div class="md:absolute md:bottom-12 left-0 right-0 mt-20 md:mt-0">--%>
+<%--            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 px-8">--%>
+<%--                <div class="text-center space-y-2">--%>
+<%--                    <div class="text-2xl font-bold text-emerald-400">AI 분석</div>--%>
+<%--                    <div class="text-sm text-slate-400">정확한 칼로리 계산</div>--%>
+<%--                </div>--%>
+<%--                <div class="text-center space-y-2">--%>
+<%--                    <div class="text-2xl font-bold text-teal-400">자동 기록</div>--%>
+<%--                    <div class="text-sm text-slate-400">손쉬운 건강 관리</div>--%>
+<%--                </div>--%>
+<%--                <div class="text-center space-y-2">--%>
+<%--                    <div class="text-2xl font-bold text-cyan-400">맞춤 통계</div>--%>
+<%--                    <div class="text-sm text-slate-400">나만의 건강 리포트</div>--%>
+<%--                </div>--%>
+<%--            </div>--%>
+<%--        </div>--%>
 
     </div>
 

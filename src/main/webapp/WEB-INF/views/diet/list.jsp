@@ -2,50 +2,115 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <!DOCTYPE html>
-<html>
+<html lang="ko">
 <head>
-    <title>내 식단 기록</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>내 식단 기록 - Nutriscan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .backdrop-blur-md { backdrop-filter: blur(12px); }
+    </style>
 </head>
-<body class="bg-light p-4">
-<div class="container">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>📅 내 식단 기록</h2>
-        <div>
-            <a href="${pageContext.request.contextPath}/homepage" class="btn btn-secondary me-2">🏠 대시보드</a>
-            <a href="${pageContext.request.contextPath}/diet/upload" class="btn btn-primary">+ 새 식단 기록하기</a>
-        </div>
+<body class="bg-slate-900 text-slate-200">
+
+<div class="relative w-full min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 overflow-hidden">
+
+    <div class="absolute inset-0">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
     </div>
 
-    <div class="row">
-        <c:forEach var="diet" items="${dietList}">
-            <div class="col-md-4 mb-3">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-start">
-                            <h5 class="card-title text-primary fw-bold">${diet.food_Name}</h5>
-                            <div class="btn-group btn-group-sm">
-                                <a href="${pageContext.request.contextPath}/diet/edit/${diet.diet_id}" class="btn btn-outline-secondary">수정</a>
-                                <a href="${pageContext.request.contextPath}/diet/delete/${diet.diet_id}" class="btn btn-outline-danger" onclick="return confirm('정말 삭제하시겠습니까?')">삭제</a>
+    <div class="relative z-10 container mx-auto px-6 py-12 max-w-6xl">
+
+        <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-6">
+            <div class="text-center md:text-left">
+                <h2 class="text-3xl font-bold text-white tracking-tight">내 식단 기록</h2>
+                <p class="text-slate-400 mt-1">저장된 식단 데이터를 확인하고 관리합니다.</p>
+            </div>
+
+            <div class="flex gap-4">
+                <a href="${pageContext.request.contextPath}/homepage"
+                   class="bg-white/5 backdrop-blur-md border border-white/10 text-white hover:bg-white/10 px-6 py-2.5 rounded-full transition-all text-sm">
+                    대시보드
+                </a>
+                <a href="${pageContext.request.contextPath}/diet/upload"
+                   class="bg-emerald-500 hover:bg-emerald-400 text-white font-semibold px-6 py-2.5 rounded-full shadow-lg transition-all text-sm transform active:scale-95">
+                    새 식단 기록하기
+                </a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <c:forEach var="diet" items="${dietList}">
+                <div class="group relative bg-white/5 backdrop-blur-md rounded-3xl p-6 border border-white/10 hover:border-emerald-500/30 transition-all duration-300">
+                    <div class="relative space-y-4">
+                        <div class="flex justify-between items-start">
+                            <div class="space-y-1">
+                                <h3 class="text-xl font-bold text-white">${diet.food_Name}</h3>
+                                <p class="text-xs text-slate-500">
+                                    <fmt:formatDate value="${diet.diet_date}" pattern="yyyy-MM-dd HH:mm"/>
+                                </p>
+                            </div>
+
+                            <div class="flex gap-2">
+                                <a href="${pageContext.request.contextPath}/diet/edit/${diet.diet_id}"
+                                   class="p-2 bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white rounded-lg transition-colors border border-white/5">
+                                    <i data-lucide="edit-3" class="w-4 h-4"></i>
+                                </a>
+                                <a href="${pageContext.request.contextPath}/diet/delete/${diet.diet_id}"
+                                   onclick="return confirm('정말 삭제하시겠습니까?')"
+                                   class="p-2 bg-white/5 hover:bg-red-500/20 text-slate-400 hover:text-red-400 rounded-lg transition-colors border border-white/5">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </a>
                             </div>
                         </div>
-                        <h6 class="card-subtitle mb-2 text-muted">
-                            <fmt:formatDate value="${diet.diet_date}" pattern="yyyy-MM-dd HH:mm"/>
-                        </h6>
-                        <p class="card-text">
-                            🔥 칼로리: <strong>${diet.calories} kcal</strong><br>
-                            🍚 탄수화물: ${diet.carbs}g | 🥩 단백질: ${diet.protein}g | 🥑 지방: ${diet.fat}g
-                        </p>
+
+                        <div class="pt-2">
+                            <div class="flex items-center gap-2 mb-4">
+                                <span class="text-sm font-medium text-slate-300">칼로리</span>
+                                <span class="text-xl font-bold text-emerald-400">${diet.calories}</span>
+                                <span class="text-xs text-slate-500">kcal</span>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-2 text-center">
+                                <div class="bg-white/5 rounded-xl py-2 border border-white/5">
+                                    <p class="text-[10px] text-slate-500 uppercase">탄수화물</p>
+                                    <p class="text-sm font-semibold text-slate-300">${diet.carbs}g</p>
+                                </div>
+                                <div class="bg-white/5 rounded-xl py-2 border border-white/5">
+                                    <p class="text-[10px] text-slate-500 uppercase">단백질</p>
+                                    <p class="text-sm font-semibold text-slate-300">${diet.protein}g</p>
+                                </div>
+                                <div class="bg-white/5 rounded-xl py-2 border border-white/5">
+                                    <p class="text-[10px] text-slate-500 uppercase">지방</p>
+                                    <p class="text-sm font-semibold text-slate-300">${diet.fat}g</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </c:forEach>
+            </c:forEach>
+        </div>
+
         <c:if test="${empty dietList}">
-            <div class="col-12 text-center py-5">
-                <h4 class="text-muted">아직 기록된 식단이 없어요! 😅</h4>
+            <div class="flex flex-col items-center justify-center py-32 space-y-4 bg-white/5 border border-dashed border-white/10 rounded-3xl">
+                <p class="text-slate-400 font-medium">기록된 식단 데이터가 없습니다.</p>
+                <a href="${pageContext.request.contextPath}/diet/upload" class="text-emerald-400 hover:text-emerald-300 transition-all text-sm">
+                    새 식단 기록 추가하기
+                </a>
             </div>
         </c:if>
     </div>
+
+    <div class="absolute top-1/4 -left-20 w-72 h-72 bg-emerald-500/5 rounded-full blur-[100px]"></div>
+    <div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-cyan-500/5 rounded-full blur-[100px]"></div>
 </div>
+
+<script>
+    lucide.createIcons();
+</script>
 </body>
 </html>

@@ -15,17 +15,14 @@ public class DietVO {
     private double fat;      // 지방 (g)
     private Date diet_date;
 
-    public DietVO(){};
-
-
-
-
-    public int getDiet_id() {
+    // JSP에서 ${diet.dietId}로 접근 가능하게 변경
+    public int getDiet_id() { // 이름을 소문자 i가 포함된 언더바 형식으로 유지하거나
         return diet_id;
     }
 
-    public void setDiet_id(int diet_id) {
-        this.diet_id = diet_id;
+    // 또는 아예 표준인 CamelCase로 추가 (권장)
+    public int getDietId() {
+        return diet_id;
     }
 
     public int getUser_id() {
@@ -92,13 +89,20 @@ public class DietVO {
         this.fat = fat;
     }
 
-    public Date getDiet_Date() {
+    public Date getDiet_date() {
         return diet_date;
     }
 
-    public void setDiet_Date(Date diet_Date) {
-        this.diet_date = diet_Date;
+    public void setDiet_date(Date diet_date) {
+        this.diet_date = diet_date;
     }
+
+    public DietVO(){};
+
+
+
+
+
 
 
 

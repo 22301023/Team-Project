@@ -56,9 +56,9 @@ public class DietController {
         return "diet/list";
     }
 
-    @RequestMapping(value = "/delete/{id}", method = RequestMethod.GET)
-    public String deleteDiet(@PathVariable("id") int id) {
-        dietService.deleteDiet(id);
+    @RequestMapping(value = "/delete/{dietId}", method = RequestMethod.GET)
+    public String deleteDiet(@PathVariable("dietId") int dietId) {
+        dietService.deleteDiet(dietId); // 서비스 내부 쿼리가 diet_id를 사용하는지 확인
         return "redirect:/diet/list";
     }
 

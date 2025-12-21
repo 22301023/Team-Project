@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace = "UserDAO">
+
+    <resultMap id="userResultMap" type="org.example.finalproject1.user.UserVO">
+        <id property="user_id" column="user_id"/>       <result property="email" column="email"/>
+        <result property="password" column="password"/>
+        <result property="nickname" column="nickname"/>
+
+        <result property="current_weight" column="current_weight"/>
+        <result property="gender" column="gender"/>
+        <result property="age" column="age"/>
+        <result property="height" column="height"/>
+
+        <result property="created_at" column="created_at"/>
+    </resultMap>
+
+    <insert id = "insertUser">
+        INSERT INTO W25_22301023.users (
+            email, password, nickname,
+            current_weight,
+            gender, age, height
+        ) VALUES (
+                     #{email}, #{password}, #{nickname},
+                     #{current_weight},
+                     #{gender}, #{age}, #{height}
+                 )
+    </insert>
+
+    <select id="getUserByNickname" parameterType="String" resultMap="userResultMap">
+        SELECT * FROM W25_22301023.users WHERE nickname = #{nickname}
+    </select>
+
+    <select id="getUser" resultMap="userResultMap">
+        SELECT * FROM W25_22301023.users WHERE user_id = #{user_id}
+    </select>
+
+    <select id="getUserList" resultMap="userResultMap">
+        SELECT * FROM W25_22301023.users
+    </select>
+
+    <update id="updateUser">
+        UPDATE W25_22301023.users
+        SET
+            email = #{email},
+            password = #{password},
+            nickname = #{nickname},
+            current_weight = #{current_weight},
+            gender = #{gender},
+            age = #{age},
+            height = #{height}
+        WHERE user_id = #{user_id}
+    </update>
+
+    <delete id = "deleteUser">
+        DELETE FROM W25_22301023.users WHERE user_id = #{user_id}
+    </delete>
+
+    <select id="getUserCnt" resultType="int">
+        SELECT count(*) FROM W25_22301023.users
+    </select>
+
+</mapper>

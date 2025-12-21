@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-config.dtd">
+
+<configuration>
+    <settings>
+        <setting name="mapUnderscoreToCamelCase" value="true"/>
+    </settings>
+    <typeAliases>
+        <typeAlias alias="diet" type="org.example.finalproject1.diet.DietVO" />
+        <typeAlias alias="workout" type="org.example.finalproject1.workout.WorkoutVO" />
+        <typeAlias alias="user" type="org.example.finalproject1.user.UserVO" />
+    </typeAliases>
+    <!-- applicationContext.xml에서 이미 경로를 지정해주고 있으므로, mybatis-config.xml 내의 <mappers> 태그 전체를 삭제 -->
+<!--    <mappers>-->
+<!--        <mapper resource = "mappers/diet-mapper.xml"/>-->
+<!--        <mapper resource = "mappers/workout-mapper.xml"/>-->
+<!--        <mapper resource = "mappers/user-mapper.xml" />-->
+
+<!--    </mappers>-->
+</configuration>

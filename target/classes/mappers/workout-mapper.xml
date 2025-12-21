@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="workout">
+
+    <insert id="insertWorkout">
+        INSERT INTO W25_22301023.workout_logs (
+            user_id,
+            description,
+            activity_name,
+            duration_min,
+            burned_calories,
+            workout_date
+        ) VALUES (
+                     #{userId},
+                     #{description},
+                     #{activityName},
+                     #{durationMin},
+                     #{burnedCalories},
+                     NOW()
+                 )
+    </insert>
+
+    <update id="updateWorkout">
+        UPDATE W25_22301023.workout_logs
+        SET
+            description = #{description},
+            activity_name = #{activityName},
+            duration_min = #{durationMin},
+            burned_calories = #{burnedCalories}
+        WHERE workout_id = #{workoutId}
+    </update>
+
+    <delete id="deleteWorkout">
+        DELETE FROM W25_22301023.workout_logs
+        WHERE workout_id = #{workoutId}
+    </delete>
+
+    <select id="getWorkout" resultType="workout">
+        SELECT
+            workout_id,
+            user_id,
+            description,
+            activity_name,
+            duration_min,
+            burned_calories,
+            workout_date
+        FROM W25_22301023.workout_logs
+        WHERE workout_id = #{id}
+    </select>
+
+    <select id="getWorkoutList" resultType="workout">
+        SELECT
+            workout_id,
+            user_id,
+            description,
+            activity_name,
+            duration_min,
+            burned_calories,
+            workout_date
+        FROM W25_22301023.workout_logs
+        WHERE user_id = #{userId}  ORDER BY workout_date DESC
+    </select>
+
+    <select id="getTodayWorkoutCalories" resultType="int">
+        SELECT IFNULL(SUM(burned_calories), 0)
+        FROM W25_22301023.workout_logs
+        WHERE DATE(workout_date) = CURDATE()
+    </select>
+
+</mapper>

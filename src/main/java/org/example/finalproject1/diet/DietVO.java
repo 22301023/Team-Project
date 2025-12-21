@@ -1,115 +1,53 @@
 package org.example.finalproject1.diet;
 
 import java.sql.Date;
-import java.sql.Timestamp;
 
 public class DietVO {
-    private int diet_id;
-    private int user_id;       // 외래키
-    private String meal_type; // BREAKFAST, LUNCH, DINNER, SNACK
-    private String image_Url; // S3 또는 로컬 저장 경로
-    private String food_Name; // AI가 분석한 음식 이름
-    private int calories;    // 총 칼로리
-    private double carbs;    // 탄수화물 (g)
-    private double protein;  // 단백질 (g)
-    private double fat;      // 지방 (g)
-    private Date diet_date;
+    // 변수명 표준화 (낙타 표기법)
+    private int dietId;       // diet_id -> dietId
+    private int userId;       // user_id -> userId
+    private String mealType;  // meal_type -> mealType
+    private String imageUrl;  // image_Url -> imageUrl
+    private String foodName;  // food_Name -> foodName
+    private int calories;
+    private double carbs;
+    private double protein;
+    private double fat;
+    private Date dietDate;    // diet_date -> dietDate
 
-    // JSP에서 ${diet.dietId}로 접근 가능하게 변경
-    public int getDiet_id() { // 이름을 소문자 i가 포함된 언더바 형식으로 유지하거나
-        return diet_id;
-    }
+    // Getter & Setter
+    public int getDietId() { return dietId; }
+    public void setDietId(int dietId) { this.dietId = dietId; }
 
-    // 또는 아예 표준인 CamelCase로 추가 (권장)
-    public int getDietId() {
-        return diet_id;
-    }
+    public int getUserId() { return userId; }
+    public void setUserId(int userId) { this.userId = userId; }
 
-    public int getUser_id() {
-        return user_id;
-    }
+    public String getMealType() { return mealType; }
+    public void setMealType(String mealType) { this.mealType = mealType; }
 
-    public void setUser_id(int user_id) {
-        this.user_id = user_id;
-    }
+    public String getImageUrl() { return imageUrl; }
+    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
 
-    public String getMeal_type() {
-        return meal_type;
-    }
+    public String getFoodName() { return foodName; }
+    public void setFoodName(String foodName) { this.foodName = foodName; }
 
-    public void setMeal_type(String meal_type) {
-        this.meal_type = meal_type;
-    }
+    public int getCalories() { return calories; }
+    public void setCalories(int calories) { this.calories = calories; }
 
-    public String getImage_Url() {
-        return image_Url;
-    }
+    public double getCarbs() { return carbs; }
+    public void setCarbs(double carbs) { this.carbs = carbs; }
 
-    public void setImage_Url(String image_Url) {
-        this.image_Url = image_Url;
-    }
+    public double getProtein() { return protein; }
+    public void setProtein(double protein) { this.protein = protein; }
 
-    public String getFood_Name() {
-        return food_Name;
-    }
+    public double getFat() { return fat; }
+    public void setFat(double fat) { this.fat = fat; }
 
-    public void setFood_Name(String food_Name) {
-        this.food_Name = food_Name;
-    }
-
-    public int getCalories() {
-        return calories;
-    }
-
-    public void setCalories(int calories) {
-        this.calories = calories;
-    }
-
-    public double getCarbs() {
-        return carbs;
-    }
-
-    public void setCarbs(double carbs) {
-        this.carbs = carbs;
-    }
-
-    public double getProtein() {
-        return protein;
-    }
-
-    public void setProtein(double protein) {
-        this.protein = protein;
-    }
-
-    public double getFat() {
-        return fat;
-    }
-
-    public void setFat(double fat) {
-        this.fat = fat;
-    }
-
-    public Date getDiet_date() {
-        return diet_date;
-    }
-
-    public void setDiet_date(Date diet_date) {
-        this.diet_date = diet_date;
-    }
-
-    public DietVO(){};
-
-
-
-
-
-
-
-
+    public Date getDietDate() { return dietDate; }
+    public void setDietDate(Date dietDate) { this.dietDate = dietDate; }
 
     @Override
     public String toString() {
-        return "DietVO [foodName=" + food_Name + ", calories=" + calories +
-                ", carbs=" + carbs + ", protein=" + protein + ", fat=" + fat + "]";
+        return "DietVO [dietId=" + dietId + ", foodName=" + foodName + ", calories=" + calories + "]";
     }
 }

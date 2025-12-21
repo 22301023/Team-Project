@@ -12,12 +12,13 @@ public class WorkoutDAO {
     @Autowired
     private SqlSession sqlSession;
 
-    public int insertWorkout(WorkoutVO workoutVO) {
-        return sqlSession.insert("workout.insertWorkout", workoutVO);
+    public List<WorkoutVO> getWorkoutList(int userId) {
+        // "workout.getWorkoutList" 쿼리를 부를 때 userId를 파라미터로 같이 보냄
+        return sqlSession.selectList("workout.getWorkoutList", userId);
     }
 
-    public List<WorkoutVO> getWorkoutList() {
-        return sqlSession.selectList("workout.getWorkoutList");
+    public int insertWorkout(WorkoutVO workoutVO) {
+        return sqlSession.insert("workout.insertWorkout", workoutVO);
     }
 
     public int getTodayWorkoutCalories() {

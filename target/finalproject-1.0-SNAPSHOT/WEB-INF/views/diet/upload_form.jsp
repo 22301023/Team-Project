@@ -92,6 +92,20 @@
                         </div>
                     </div>
 
+                    <div class="mb-4">
+                        <label class="block text-xs font-medium text-slate-400 mb-1 uppercase tracking-wider">Meal Type</label>
+                        <div class="relative">
+                            <i data-lucide="utensils" class="absolute left-3 top-3.5 w-5 h-5 text-slate-500"></i>
+                            <select name="mealType" class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-800/50 border border-slate-600/50 text-white focus:outline-none focus:border-green-500 transition-all appearance-none">
+                                <option value="BREAKFAST">🍳 아침 (Breakfast)</option>
+                                <option value="LUNCH">🍱 점심 (Lunch)</option>
+                                <option value="DINNER">🍽️ 저녁 (Dinner)</option>
+                                <option value="SNACK">🍪 간식 (Snack)</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="absolute right-3 top-3.5 w-5 h-5 text-slate-500 pointer-events-none"></i>
+                        </div>
+                    </div>
+
                     <button type="submit"
                             class="w-full bg-white hover:bg-slate-100 text-slate-900 font-bold py-4 rounded-2xl transition-all transform active:scale-95 text-lg">
                         저장하기

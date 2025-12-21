@@ -43,7 +43,7 @@ public class LoginController {
         // 아이디 및 비밀번호 비교 (인증)
         if (userVO.getNickname().equals("admin") && userVO.getPassword().equals("admin1234")) { // 관리자 계정
             session.setAttribute("user", userVO);
-            return "adminPage"; // 4단계: 로그인 성공 시 처리
+            return "admin/adminPage"; // 4단계: 로그인 성공 시 처리
         }
         UserVO realVO = userService.getUserByNickname(userVO.getNickname());
         if (realVO == null) {
@@ -51,7 +51,7 @@ public class LoginController {
             return "redirect:/auth/login?msg=loginfaal_noNickname"; // 일치하는 계정이 없다
         }
         else if (realVO.getPassword().equals(userVO.getPassword())) { // 일반회원계정
-            session.setAttribute("user", userVO);
+            session.setAttribute("user", realVO);
             return "homepage"; // 4단계: 로그인 성공 시 처리
         }
         else {

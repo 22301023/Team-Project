@@ -2,53 +2,127 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <!DOCTYPE html>
-<html>
+<html lang="ko">
 <head>
-    <title>운동 기록 목록</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>내 운동 기록 - Health Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .backdrop-blur-md { backdrop-filter: blur(12px); }
+    </style>
 </head>
-<body class="bg-light p-4">
-<div class="container">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>🏋️ 내 운동 로그</h2>
-        <div>
-            <a href="${pageContext.request.contextPath}/" class="btn btn-secondary me-2">🏠 대시보드</a>
-            <a href="${pageContext.request.contextPath}/diet/list" class="btn btn-outline-dark me-2">식단 보기</a>
-            <a href="${pageContext.request.contextPath}/workout/write" class="btn btn-primary">+ 운동 기록</a>
-        </div>
+<body class="bg-slate-900 text-slate-200">
+
+<div class="relative w-full min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 overflow-hidden">
+
+    <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute top-1/4 -left-20 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px]"></div>
+        <div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-purple-500/10 rounded-full blur-[100px]"></div>
     </div>
 
-    <div class="row">
-        <c:forEach var="workout" items="${workoutList}">
-            <div class="col-md-4 mb-3">
-                <div class="card shadow-sm border-left-primary">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-start">
-                            <div>
-                                <span class="badge bg-info mb-2">${workout.activityName}</span>
-                                <h5 class="card-title">${workout.burnedCalories} kcal 소모 🔥</h5>
-                            </div>
-                            <div class="btn-group btn-group-sm">
-                                <a href="${pageContext.request.contextPath}/workout/edit/${workout.workoutId}" class="btn btn-outline-secondary">수정</a>
-                                <a href="${pageContext.request.contextPath}/workout/delete/${workout.workoutId}" class="btn btn-outline-danger" onclick="return confirm('정말 삭제하시겠습니까?')">삭제</a>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 py-10">
+
+        <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
+            <div>
+                <h2 class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-indigo-400">
+                    🏋️ 내 운동 로그
+                </h2>
+                <p class="text-slate-400 mt-2 text-sm">꾸준한 운동이 건강한 변화를 만듭니다.</p>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="${pageContext.request.contextPath}/homepage"
+                   class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-sm font-medium transition-all backdrop-blur-md">
+                    🏠 대시보드
+                </a>
+                <a href="${pageContext.request.contextPath}/diet/list"
+                   class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-sm font-medium transition-all backdrop-blur-md">
+                    🥗 식단 보기
+                </a>
+                <a href="${pageContext.request.contextPath}/workout/write"
+                   class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-400 hover:to-indigo-500 text-white text-sm font-bold shadow-lg shadow-blue-500/20 transition-all transform hover:scale-105">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    운동 기록
+                </a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <c:forEach var="workout" items="${workoutList}">
+                <div class="group relative bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-5 hover:bg-white/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/10">
+
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-semibold border border-blue-500/20">
+                            <fmt:formatDate value="${workout.workoutDate}" pattern="yyyy. MM. dd"/>
+                        </span>
+
+                        <div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <a href="${pageContext.request.contextPath}/workout/edit/${workout.workoutId}"
+                               class="p-2 rounded-full bg-white/5 hover:bg-white/20 text-slate-400 hover:text-white transition-colors">
+                                <i data-lucide="pencil" class="w-4 h-4"></i>
+                            </a>
+                            <a href="${pageContext.request.contextPath}/workout/delete/${workout.workoutId}"
+                               onclick="return confirm('정말 삭제하시겠습니까?')"
+                               class="p-2 rounded-full bg-white/5 hover:bg-red-500/20 text-slate-400 hover:text-red-400 transition-colors">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold text-white mb-1 flex items-center gap-2">
+                                ${workout.activityName}
+                        </h3>
+                        <p class="text-sm text-slate-400 line-clamp-2 h-10 leading-relaxed">
+                            "${workout.description}"
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-white/5 rounded-xl py-3 px-4 border border-white/5 flex flex-col items-center justify-center">
+                            <p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider mb-1">Duration</p>
+                            <div class="flex items-center gap-1 text-slate-200">
+                                <i data-lucide="clock" class="w-4 h-4 text-blue-400"></i>
+                                <span class="text-lg font-bold">${workout.durationMin}</span>
+                                <span class="text-xs text-slate-400">분</span>
                             </div>
                         </div>
-                        <p class="card-text text-muted">"${workout.description}"</p>
-                        <small class="text-secondary">
-                            ⏱ ${workout.durationMin}분 |
-                            <fmt:formatDate value="${workout.workoutDate}" pattern="yyyy-MM-dd HH:mm"/>
-                        </small>
+                        <div class="bg-white/5 rounded-xl py-3 px-4 border border-white/5 flex flex-col items-center justify-center">
+                            <p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider mb-1">Burned</p>
+                            <div class="flex items-center gap-1 text-slate-200">
+                                <i data-lucide="flame" class="w-4 h-4 text-orange-400"></i>
+                                <span class="text-lg font-bold">${workout.burnedCalories}</span>
+                                <span class="text-xs text-slate-400">kcal</span>
+                            </div>
+                        </div>
                     </div>
+
                 </div>
-            </div>
-        </c:forEach>
+            </c:forEach>
+        </div>
 
         <c:if test="${empty workoutList}">
-            <div class="col-12 text-center py-5">
-                <h4 class="text-muted">아직 기록된 운동이 없어요! 💪</h4>
+            <div class="flex flex-col items-center justify-center py-32 space-y-4 bg-white/5 border border-dashed border-white/10 rounded-3xl mt-10">
+                <div class="p-4 rounded-full bg-white/5 text-slate-500">
+                    <i data-lucide="dumbbell" class="w-8 h-8"></i>
+                </div>
+                <p class="text-slate-400 font-medium">아직 기록된 운동이 없습니다.</p>
+                <a href="${pageContext.request.contextPath}/workout/write" class="text-blue-400 hover:text-blue-300 transition-all text-sm font-semibold">
+                    첫 운동 기록 남기기 &rarr;
+                </a>
             </div>
         </c:if>
+
     </div>
 </div>
+
+<script>
+    lucide.createIcons();
+</script>
+
 </body>
 </html>

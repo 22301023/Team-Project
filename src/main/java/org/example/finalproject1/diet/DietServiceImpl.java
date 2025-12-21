@@ -18,8 +18,8 @@ public class DietServiceImpl implements DietService {
     }
 
     @Override
-    public List<DietVO> getDietList() {
-        return dietDAO.getDietList();
+    public List<DietVO> getDietList(int userId) {
+        return dietDAO.getDietList(userId);
     }
 
     @Override

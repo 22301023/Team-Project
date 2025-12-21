@@ -91,7 +91,7 @@
                 </a>
             </div>
         </div>
-        <!--
+
         <div class="md:absolute md:bottom-12 left-0 right-0 mt-20 md:mt-0">
             <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 px-8">
                 <div class="text-center space-y-2">
@@ -108,7 +108,7 @@
                 </div>
             </div>
         </div>
-        -->
+
     </div>
 
     <div class="absolute top-20 left-20 w-72 h-72 bg-emerald-500/10 rounded-full blur-[100px]"></div>

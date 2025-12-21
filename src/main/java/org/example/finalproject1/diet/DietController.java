@@ -51,18 +51,9 @@ public class DietController {
         dietVO.setUserId(user.getUser_id());
         dietService.saveDiet(dietVO);
 
-        // 관리자 계정이면 관리자 다이어트 리스트로 보내기
-        if(user.getNickname().equals("admin") && user.getPassword().equals("admin1234")) return "redirect:/diet/adminList";
-        else return "redirect:/diet/list";
+        return "redirect:/diet/list";
     }
 
-    @RequestMapping(value = "/adminList", method = RequestMethod.GET)
-    public String dietAdminList(Model model, HttpSession session) {
-        UserVO user = (UserVO) session.getAttribute("user");
-        List<DietVO> list = dietService.getDietList(user.getUser_id());
-        model.addAttribute("dietList", list);
-        return "diet/adminList";
-    }
 
     @RequestMapping(value = "/list", method = RequestMethod.GET)
     public String dietList(Model model, HttpSession session) {

@@ -65,25 +65,11 @@ public class WorkoutController {
         workoutService.saveWorkout(workoutVO);
 
 
-        // 관리자 계정이면 관리자 워크아웃 리스트로 보내기
-        if(user.getNickname().equals("admin") && user.getPassword().equals("admin1234")) return "redirect:/workout/adminList";
-        else return "redirect:/workout/list";
+        return "redirect:/workout/list";
 
     }
 
     // 4. 목록 조회
-    @RequestMapping(value = "/adminList", method = RequestMethod.GET)
-    public String workoutAdminList(Model model, HttpSession session) {
-        // 1. 세션에서 로그인 정보 가져오기
-        UserVO user = (UserVO) session.getAttribute("user");
-
-
-        // 3. 사용자 ID(user.getUserId())를 넘겨서 해당 유저의 리스트만 가져오기
-        List<WorkoutVO> list = workoutService.getWorkoutList(user.getUser_id());
-
-        model.addAttribute("workoutList", list);
-        return "workout/adminList";
-    }
     @RequestMapping(value = "/list", method = RequestMethod.GET)
     public String workoutList(Model model, HttpSession session) {
         // 1. 세션에서 로그인 정보 가져오기

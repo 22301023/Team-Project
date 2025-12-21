@@ -19,8 +19,8 @@ public class DietDAO {
         return result;
     }
 
-    public List<DietVO> getDietList() {
-        return sqlSession.selectList("DietDAO.getDietList");
+    public List<DietVO> getDietList(int userId) {
+        return sqlSession.selectList("DietDAO.getDietList", userId);
     }
 
     public int getTodayDietCalories() {

@@ -30,6 +30,10 @@ public class UserServiceImpl implements UserService {
 
 
     @Override
+    public UserVO getUserByNickname(String nickname) {
+        return userDAO.getUserByNickname(nickname);
+    }
+    @Override
     public UserVO getUser(int user_id) {
         return userDAO.getUser(user_id);
     }

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="DietDAO">
+
+    <insert id="insertDiet">
+        INSERT INTO W25_22301023.diet_logs (
+            user_id, meal_type, image_url, food_name, calories, carbs, protein, fat, diet_date
+        ) VALUES (
+                  #{userId}, #{mealType}, #{imageUrl}, #{foodName}, #{calories}, #{carbs}, #{protein}, #{fat}, NOW()
+                         )
+    </insert>
+
+    <update id="updateDiet">
+        UPDATE W25_22301023.diet_logs
+        SET
+            meal_type = #{mealType},
+            image_url = #{imageUrl},
+            food_name = #{foodName},
+            calories = #{calories},
+            carbs = #{carbs},
+            protein = #{protein},
+            fat = #{fat}
+        WHERE diet_id = #{dietId}
+          AND user_id = #{userId}
+    </update>
+
+    <delete id="deleteDiet">
+        DELETE FROM W25_22301023.diet_logs
+        WHERE diet_id = #{dietId}
+          AND user_id = #{userId}
+    </delete>
+
+    <select id="getDiet" resultType="diet">
+        SELECT * FROM W25_22301023.diet_logs
+        WHERE diet_id = #{id}
+    </select>
+
+    <select id="getDietList" resultType="diet">
+        SELECT * FROM W25_22301023.diet_logs
+        WHERE user_id = #{userId}
+        ORDER BY diet_date DESC
+    </select>
+
+    <select id="getTodayDietCalories" resultType="Integer">
+        SELECT IFNULL(SUM(calories), 0)
+        FROM W25_22301023.diet_logs
+        WHERE user_id = #{userId}
+          AND DATE(diet_date) = CURDATE()
+    </select>
+
+</mapper>

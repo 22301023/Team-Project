@@ -1,12 +1,14 @@
 package org.example.finalproject1.diet;
 
 import org.example.finalproject1.AiService;
+import org.example.finalproject1.user.UserVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.servlet.http.HttpSession;
 import java.util.List;
 
 @Controller
@@ -44,21 +46,24 @@ public class DietController {
     }
 
     @RequestMapping(value = "/save", method = RequestMethod.POST)
-    public String saveDiet(DietVO dietVO) {
+    public String saveDiet(DietVO dietVO, HttpSession session) {
+        UserVO user = (UserVO) session.getAttribute("user");
+        dietVO.setUserId(user.getUser_id());
         dietService.saveDiet(dietVO);
         return "redirect:/diet/list";
     }
 
     @RequestMapping(value = "/list", method = RequestMethod.GET)
-    public String dietList(Model model) {
-        List<DietVO> list = dietService.getDietList();
+    public String dietList(Model model, HttpSession session) {
+        UserVO user = (UserVO) session.getAttribute("user");
+        List<DietVO> list = dietService.getDietList(user.getUser_id());
         model.addAttribute("dietList", list);
         return "diet/list";
     }
 
-    @RequestMapping(value = "/delete/{id}", method = RequestMethod.GET)
-    public String deleteDiet(@PathVariable("id") int id) {
-        dietService.deleteDiet(id);
+    @RequestMapping(value = "/delete/{dietId}", method = RequestMethod.GET)
+    public String deleteDiet(@PathVariable("dietId") int dietId) {
+        dietService.deleteDiet(dietId); // 서비스 내부 쿼리가 diet_id를 사용하는지 확인
         return "redirect:/diet/list";
     }
 
@@ -70,8 +75,17 @@ public class DietController {
     }
 
     @RequestMapping(value = "/edit/save", method = RequestMethod.POST)
-    public String editDiet(DietVO dietVO) {
+    public String editDiet(DietVO dietVO, HttpSession session) { // 1. HttpSession 추가
+
+        UserVO user = (UserVO) session.getAttribute("user");
+
+        if (user == null) {
+            return "redirect:/auth/login";
+        }
+
+        dietVO.setUserId(user.getUser_id());
         dietService.updateDiet(dietVO);
+
         return "redirect:/diet/list";
     }
 }

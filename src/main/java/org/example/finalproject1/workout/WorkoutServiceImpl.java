@@ -11,13 +11,14 @@ public class WorkoutServiceImpl implements WorkoutService {
     private WorkoutDAO workoutDAO;
 
     @Override
-    public int saveWorkout(WorkoutVO workoutVO) {
-        return workoutDAO.insertWorkout(workoutVO);
+    public List<WorkoutVO> getWorkoutList(int userId) {
+        // DAO에게 userId를 전달
+        return workoutDAO.getWorkoutList(userId);
     }
 
     @Override
-    public List<WorkoutVO> getWorkoutList() {
-        return workoutDAO.getWorkoutList();
+    public int saveWorkout(WorkoutVO workoutVO) {
+        return workoutDAO.insertWorkout(workoutVO);
     }
 
     @Override

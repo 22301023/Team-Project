@@ -3,7 +3,7 @@ package org.example.finalproject1.user;
 import java.sql.Timestamp;
 
 public class UserVO {
-    private int user_id;
+    private int userId;
     private String email;
     private String password;
     private String nickname;
@@ -20,8 +20,8 @@ public class UserVO {
     public UserVO(int user_id, String email, String password) {}
 
     // Getter & Setter
-    public int getUser_id() { return user_id; }
-    public void setUser_id(int user_id) { this.user_id = user_id; }
+    public int getUser_id() { return userId; }
+    public void setUser_id(int user_id) { this.userId = user_id; }
 
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }

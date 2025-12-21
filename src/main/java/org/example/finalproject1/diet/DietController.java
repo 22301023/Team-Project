@@ -1,12 +1,14 @@
 package org.example.finalproject1.diet;
 
 import org.example.finalproject1.AiService;
+import org.example.finalproject1.user.UserVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.servlet.http.HttpSession;
 import java.util.List;
 
 @Controller
@@ -44,14 +46,17 @@ public class DietController {
     }
 
     @RequestMapping(value = "/save", method = RequestMethod.POST)
-    public String saveDiet(DietVO dietVO) {
+    public String saveDiet(DietVO dietVO, HttpSession session) {
+        UserVO user = (UserVO) session.getAttribute("user");
+        dietVO.setUserId(user.getUser_id());
         dietService.saveDiet(dietVO);
         return "redirect:/diet/list";
     }
 
     @RequestMapping(value = "/list", method = RequestMethod.GET)
-    public String dietList(Model model) {
-        List<DietVO> list = dietService.getDietList();
+    public String dietList(Model model, HttpSession session) {
+        UserVO user = (UserVO) session.getAttribute("user");
+        List<DietVO> list = dietService.getDietList(user.getUser_id());
         model.addAttribute("dietList", list);
         return "diet/list";
     }

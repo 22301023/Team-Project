@@ -26,6 +26,7 @@ public class UserDAO {
     public UserVO getUser(int user_id) {
         return sqlSession.selectOne("UserDAO.getUser", user_id);
     }
+    public UserVO getUserByNickname(String nickname) {return sqlSession.selectOne("UserDAO.getUserByNickname", nickname);}
     public int getUserCnt(){
         return sqlSession.selectOne("UserDAO.getUserCnt");
     }

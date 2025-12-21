@@ -6,29 +6,33 @@
     삽입되거나 수정되거나 삭제된 행의 개수를 int로 반환함
     -->
     <insert id = "insertUser">
-        insert into users (email, password, nickname, current_weight, goal_weight)
+        insert into W25_22301023.users (email, password, nickname, current_weight, goal_weight)
         values( #{email}, #{password}, #{nickname}, #{current_weight}, #{goal_weight})
     </insert>
     <update id="updateUser">
-        update users
+        update W25_22301023.users
         set email = #{email}, password = #{password}, nickname = #{nickname}, current_weight = #{current_weight}, goal_weight = #{goal_weight}
         where user_id = #{user_id}
     </update>
     <delete id = "deleteUser">
-        delete from users
+        delete from W25_22301023.users
         where user_id = #{user_id}
     </delete>
 
     <select id = "getUser" resultType = "user">
-        select * from users where user_id = #{user_id}
+        select * from W25_22301023.users where user_id = #{user_id}
+    </select>
+
+    <select id = "getUserByNickname" parameterType="String" resultType = "user">
+        select * from W25_22301023.users where nickname = #{nickname}
     </select>
 
     <!-- count(*)는 SQL의 집계 함수로, 조건에 맞는 전체 행(Row)의 개수를 구하기 위해 사용 -->
     <select id = "getUserCnt" resultType = "Integer">
-        select count(*) from users
+        select count(*) from W25_22301023.users
     </select>
 
     <select id="getUserList" resultType="user">
-        select * from users order by user_id desc
+        select * from  W25_22301023.users order by user_id desc
     </select>
 </mapper>

@@ -33,7 +33,7 @@
 
             <div class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-emerald-500/10 border border-emerald-500/20 backdrop-blur-sm mx-auto">
                 <i data-lucide="activity" class="w-6 h-6 text-emerald-400"></i>
-                <span class="text-emerald-400 tracking-wider font-semibold">AI Health Tracker</span>
+                <span class="text-emerald-400 tracking-wider font-semibold">admin page</span>
             </div>
 
             <h1 class="text-5xl md:text-7xl lg:text-8xl text-white font-bold tracking-tight">
@@ -76,9 +76,9 @@
                 </div>
             </div>
 
-            <div class="mt-12">
+            <div class="mt-12"> <!-- 관리자 디테일 페이지 -->
                 <button class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white px-12 py-4 rounded-full shadow-2xl shadow-emerald-500/25 transition-all duration-300 hover:scale-105 font-bold text-lg">
-                    시작하기
+                    관리자 페이지
                 </button>
             </div>
         </div>

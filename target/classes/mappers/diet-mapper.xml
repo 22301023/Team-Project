@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace = "DietDAO">
+    <!--
+    MyBatis에서 insert, update, delete 태그는 select 태그와 달리 resultType을 작성하지 않는 것이 원칙
+    삽입되거나 수정되거나 삭제된 행의 개수를 int로 반환한다
+    -->
+    <insert id = "insertDiet">
+        <!-- 현재 로그인 중인 계정의 user_id가 들어갈 예정 -->
+        insert into W25_22301023.diet_logs (user_id, meal_type, image_url, food_name, calories, carbs, protein, fat)
+        values( #{user_id}, #{meal_type}, #{image_url}, #{food_name}, #{calories}, #{carbs}, #{protein}, #{fat})
+    </insert>
+    <update id="updateDiet">
+        update W25_22301023.diet_logs
+        set meal_type = #{meal_type},image_url = #{image_url}, food_name = #{food_name}, calories = #{calories}, carbs = #{carbs}, protein = #{protein}, fat = #{fat}
+        where diet_id = #{diet_id} AND user_id = #{user_id}
+    </update>
+    <delete id = "deleteDiet">
+        delete from W25_22301023.diet_logs
+        where diet_id = #{diet_id} AND user_id = #{user_id}
+    </delete>
+
+    <select id = "getDiet" resultType = "diet">
+        select * from W25_22301023.diet_logs where diet_id = #{diet_id} AND user_id = #{user_id}
+    </select>
+
+    <!-- count(*)는 SQL의 집계 함수로, 조건에 맞는 전체 행(Row)의 개수를 구하기 위해 사용 -->
+    <select id = "getUserCnt" resultType = "Integer">
+        select count(*) from W25_22301023.diet_logs
+    </select>
+
+    <select id="getDietList" resultType="diet">
+        select * from W25_22301023.diet_logs order by user_id desc
+    </select>
+
+    <!-- 현재의 유저 아이디와 다이어트 아이디를 가진 식단 데이터 베이스에서 칼로리를 select -->
+    <select id="getTodayDietCalories" resultType="Integer">
+        select calories from W25_22301023.diet_logs where diet_id = #{diet_id} AND user_id = #{user_id}
+    </select>
+</mapper>

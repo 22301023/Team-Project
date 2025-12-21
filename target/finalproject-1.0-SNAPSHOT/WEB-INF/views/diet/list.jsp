@@ -12,7 +12,7 @@
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2>📅 내 식단 기록</h2>
         <div>
-            <a href="${pageContext.request.contextPath}/" class="btn btn-secondary me-2">🏠 대시보드</a>
+            <a href="${pageContext.request.contextPath}/homepage" class="btn btn-secondary me-2">🏠 대시보드</a>
             <a href="${pageContext.request.contextPath}/diet/upload" class="btn btn-primary">+ 새 식단 기록하기</a>
         </div>
     </div>
@@ -23,14 +23,14 @@
                 <div class="card h-100 shadow-sm">
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-start">
-                            <h5 class="card-title text-primary fw-bold">${diet.foodName}</h5>
+                            <h5 class="card-title text-primary fw-bold">${diet.food_Name}</h5>
                             <div class="btn-group btn-group-sm">
-                                <a href="${pageContext.request.contextPath}/diet/edit/${diet.dietId}" class="btn btn-outline-secondary">수정</a>
-                                <a href="${pageContext.request.contextPath}/diet/delete/${diet.dietId}" class="btn btn-outline-danger" onclick="return confirm('정말 삭제하시겠습니까?')">삭제</a>
+                                <a href="${pageContext.request.contextPath}/diet/edit/${diet.diet_id}" class="btn btn-outline-secondary">수정</a>
+                                <a href="${pageContext.request.contextPath}/diet/delete/${diet.diet_id}" class="btn btn-outline-danger" onclick="return confirm('정말 삭제하시겠습니까?')">삭제</a>
                             </div>
                         </div>
                         <h6 class="card-subtitle mb-2 text-muted">
-                            <fmt:formatDate value="${diet.dietDate}" pattern="yyyy-MM-dd HH:mm"/>
+                            <fmt:formatDate value="${diet.diet_date}" pattern="yyyy-MM-dd HH:mm"/>
                         </h6>
                         <p class="card-text">
                             🔥 칼로리: <strong>${diet.calories} kcal</strong><br>
